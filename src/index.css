@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-cream: #FFF9EE;
+    --color-surface: #FFFFFF;
+    --color-gold: #F2B632;
+    --color-amber: #E8871E;
+    --color-brown: #4A2A14;
+    --color-ink: #1F1A17;
+    --color-pepper: #2B2B2B;
+    --color-chilli: #C0392B;
+    --color-leaf: #3E9E2A;
+    --color-peach: #FCE8CF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background-color: #FFF9EE;
+    color: #1F1A17;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  [role='button'],
+  select {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari auto-zoom on focused form controls */
+  @media (max-width: 767px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  }
+
+  /* High-visibility keyboard focus states for accessibility */
+  :focus-visible {
+    outline: 2.5px solid #E8871E;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+@layer utilities {
+  /* Fluid type scale using clamp() */
+  .text-hero {
+    font-size: clamp(2.1rem, 6.2vw, 4.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .text-h1 {
+    font-size: clamp(1.75rem, 4.6vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .text-h2 {
+    font-size: clamp(1.5rem, 3.4vw, 2.65rem);
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+  }
+
+  .text-h3 {
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+  }
+
+  .text-eyebrow {
+    font-size: clamp(0.75rem, 0.9vw, 0.8125rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* Rich 3D metallic gold display word ("golden" in hero headline) */
+  .text-gold-3d {
+    position: relative;
+    display: inline-block;
+    vertical-align: baseline;
+    isolation: isolate;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    transform: translateY(-3.5px);
+  }
+
+  .text-gold-3d-depth {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    color: #B46C07;
+    text-shadow:
+      0 -0.5px 0 rgba(180, 108, 7, 0.35),
+      0 1px 0 #C47E10,
+      0 2px 0 #9D5A07,
+      0 3px 0 #794004,
+      0 4px 0 #562A02;
+  }
+
+  .text-gold-3d-face {
+    position: relative;
+    z-index: 1;
+    display: block;
+    background-image: linear-gradient(
+      168deg,
+      #F7C948 0%,
+      #FFE169 18%,
+      #F2B422 36%,
+      #BF7208 52%,
+      #FFE47A 68%,
+      #EC9F14 84%,
+      #8A4B04 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @media (min-width: 768px) {
+    .text-gold-3d {
+      transform: translateY(-5px);
+    }
+
+    .text-gold-3d-depth {
+      text-shadow:
+        0 -0.5px 0 rgba(180, 108, 7, 0.35),
+        0 1px 0 #C88412,
+        0 2px 0 #AE6A09,
+        0 3px 0 #925206,
+        0 4px 0 #763E04,
+        0 5px 0 #5C2E02,
+        0 6px 0 #452001;
+    }
+  }
+
+  /* Subtle hand-drawn cashew line-art pattern for the roasted brown footer */
+  .footer-cashew-pattern {
+    background-color: #4A2A14;
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F2B632' stroke-opacity='0.09' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M32 18c-8 0-16 6-18 15-2 8 2 16 9 18 5 1 10-1 11-5 1-3-1-6-4-7-2-1-4-3-3-6 1-3 4-4 7-5 3-1 5-3 4-6-1-2-3-4-6-4z'/%3E%3Cpath d='M94 64c-7-3-16 0-21 8-4 7-3 16 3 20 4 3 10 2 12-1 2-3 1-6-1-8-2-2-3-5-1-7 2-3 5-2 8-2 3 0 6-2 6-5 0-2-2-4-6-5z'/%3E%3Cpath d='M78 24c4-4 10-4 14 0-4 4-10 4-14 0z'/%3E%3Cpath d='M22 86c5-3 10-2 13 2-5 3-10 2-13-2z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Subtle warm dotted grain for hero backdrop */
+  .hero-warm-mesh {
+    background:
+      radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 44%),
+      radial-gradient(circle at 86% 24%, rgba(242, 182, 50, 0.28) 0%, rgba(242, 182, 50, 0) 52%),
+      radial-gradient(circle at 75% 88%, rgba(232, 135, 30, 0.16) 0%, rgba(232, 135, 30, 0) 48%),
+      linear-gradient(135deg, #FFF7E2 0%, #FFF9EE 52%, #FCE8CF 100%);
+  }
+
+  /* Hide scrollbar while keeping scroll functional for horizontal chips */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Mobile notch & home-indicator safe-area padding helpers */
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .pb-safe-lg {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+}

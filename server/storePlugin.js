@@ -71,7 +71,7 @@ function loadEnvConfig(rootDir) {
     razorpayKeyId: pick('RAZORPAY_KEY_ID') || pick('VITE_RAZORPAY_KEY_ID'),
     razorpayKeySecret: pick('RAZORPAY_KEY_SECRET'),
     razorpayWebhookSecret: pick('RAZORPAY_WEBHOOK_SECRET'),
-    paymentMode: (pick('PAYMENT_MODE') || 'auto').toLowerCase(),
+    paymentMode: (pick('PAYMENT_MODE') || 'razorpay').toLowerCase(),
   };
 }
 

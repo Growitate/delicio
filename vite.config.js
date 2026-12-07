@@ -8,13 +8,13 @@ export default defineConfig({
     host: true,
     port: 2811,
     strictPort: true,
-    allowedHosts: ['delicio.cyberpunk.co.in', 'localhost', '127.0.0.1'],
+    allowedHosts: ['dellicio.in', 'www.dellicio.in', 'delicio.cyberpunk.co.in', 'localhost', '127.0.0.1'],
   },
   preview: {
     host: true,
     port: 2811,
     strictPort: true,
-    allowedHosts: ['delicio.cyberpunk.co.in', 'localhost', '127.0.0.1'],
+    allowedHosts: ['dellicio.in', 'www.dellicio.in', 'delicio.cyberpunk.co.in', 'localhost', '127.0.0.1'],
   },
   build: {
     rollupOptions: {

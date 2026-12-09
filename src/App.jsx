@@ -1,16 +1,18 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { StoreProvider } from './context/StoreContext';
-import { CartProvider } from './context/CartContext';
+import { CartProvider, useCart } from './context/CartContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { CartDrawer } from './components/CartDrawer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { ADMIN_BASE_PATH } from './config/adminConfig';
+import Home from './pages/Home';
 
-// Code-split routes for Lighthouse 90+ performance
-const Home = lazy(() => import('./pages/Home'));
+// Eagerly bundle Home for instant zero-waterfall initial paint; lazy-load drawer, secondary & admin routes
+const loadCartDrawer = () =>
+  import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }));
+const CartDrawer = lazy(loadCartDrawer);
 const Shop = lazy(() => import('./pages/Shop'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -77,6 +79,31 @@ function NotFound() {
   );
 }
 
+function DeferredCartDrawer() {
+  const { isCartOpen } = useCart();
+  const [shouldMount, setShouldMount] = useState(isCartOpen);
+
+  useEffect(() => {
+    if (isCartOpen) {
+      setShouldMount(true);
+    }
+  }, [isCartOpen]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      loadCartDrawer().catch(() => {});
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!shouldMount) return null;
+  return (
+    <Suspense fallback={null}>
+      <CartDrawer />
+    </Suspense>
+  );
+}
+
 function AppShell() {
   const { pathname } = useLocation();
   const isShopRoute = pathname.startsWith('/shop');
@@ -127,7 +154,7 @@ function AppShell() {
       <div className={isShopRoute ? 'pb-20 md:pb-0' : ''}>
         <Footer />
       </div>
-      <CartDrawer />
+      <DeferredCartDrawer />
       <WhatsAppButton offsetForStickyBar={isShopRoute} />
     </div>
   );

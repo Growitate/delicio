@@ -168,8 +168,8 @@ export function Hero() {
                 />
               </svg>
 
-              {/* Gently floating product pack */}
-              <AnimatePresence mode="wait">
+              {/* Gently floating product pack (initial={false} paints LCP pack at opacity:1 on frame 0) */}
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={heroProduct.id}
                   initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
@@ -200,6 +200,7 @@ export function Hero() {
                     width="420"
                     height="624"
                     fetchPriority="high"
+                    decoding="sync"
                     className="w-[140px] xs:w-[155px] sm:w-[215px] lg:w-[240px] max-h-[225px] sm:max-h-[355px] lg:max-h-[395px] h-auto object-contain drop-shadow-[0_26px_30px_rgba(74,42,20,0.28)] select-none"
                   />
                 </motion.div>

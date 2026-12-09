@@ -91,10 +91,10 @@ export function TrustStrip({ variant = 'strip', showStats = false, className = '
               return (
                 <motion.div
                   key={badge.id}
-                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.45, delay: index * 0.07 }}
+                  viewport={{ once: true, margin: '60px' }}
+                  transition={{ duration: 0.35, delay: index * 0.05 }}
                   className="flex items-start gap-3 sm:gap-3.5"
                 >
                   <div className="w-11 h-11 rounded-2xl bg-peach/70 text-brown flex items-center justify-center shrink-0">

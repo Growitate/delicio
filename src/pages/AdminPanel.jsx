@@ -27,7 +27,7 @@ import {
   Users,
   ClipboardList,
 } from 'lucide-react';
-import dellicioLogo from '../assets/dellicio-logo.png';
+import dellicioLogo from '../assets/dellicio-logo.webp';
 import {
   ADMIN_SESSION_KEY,
   LOCKED_MODULES,

@@ -12,6 +12,7 @@ import {
   calculateOfferPrice,
   DISCOUNT_PERCENT,
 } from '../data/products';
+import { ADMIN_BASE_PATH } from '../config/adminConfig';
 
 const STORAGE_PRODUCTS_KEY = 'dellicio_store_products_v1';
 const STORAGE_ORDERS_KEY = 'dellicio_store_orders_v1';
@@ -37,8 +38,25 @@ function writeLocal(key, value) {
   }
 }
 
+function getBootstrappedProducts() {
+  if (
+    typeof window !== 'undefined' &&
+    Array.isArray(window.__DELLICIO_PRODUCTS__) &&
+    window.__DELLICIO_PRODUCTS__.length > 0
+  ) {
+    return window.__DELLICIO_PRODUCTS__;
+  }
+  return null;
+}
+
 export function StoreProvider({ children }) {
+  const bootstrappedProducts = useMemo(() => getBootstrappedProducts(), []);
+
   const [products, setProducts] = useState(() => {
+    if (bootstrappedProducts) {
+      writeLocal(STORAGE_PRODUCTS_KEY, bootstrappedProducts);
+      return bootstrappedProducts.map(normalizeClientProduct);
+    }
     const cached = readLocal(STORAGE_PRODUCTS_KEY, null);
     if (Array.isArray(cached) && cached.length > 0) {
       return cached.map(normalizeClientProduct);
@@ -84,7 +102,15 @@ export function StoreProvider({ children }) {
   }, [applyServerSnapshot]);
 
   useEffect(() => {
-    refreshStore();
+    const isAdminPath =
+      typeof window !== 'undefined' &&
+      (window.location.pathname === ADMIN_BASE_PATH ||
+        window.location.pathname.startsWith(`${ADMIN_BASE_PATH}/`));
+
+    // Skip initial XHR waterfall on public storefront when server already inlined live products
+    if (!bootstrappedProducts || isAdminPath) {
+      refreshStore();
+    }
 
     const onFocus = () => refreshStore();
     const onStorage = (e) => {

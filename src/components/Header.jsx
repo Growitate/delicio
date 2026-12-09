@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, X, Search, ShoppingBag, ArrowRight } from 'lucide-react';
 import { SITE } from '../data/site';
 import { useCart } from '../context/CartContext';
-import dellicioLogo from '../assets/dellicio-logo.png';
+import dellicioLogo from '../assets/dellicio-logo.webp';
 
 /**
  * Brand logo lockup using the official Dellicio wordmark graphic.
@@ -22,8 +22,9 @@ export function BrandLogo({ dark = false }) {
         <img
           src={dellicioLogo}
           alt={SITE.brandName}
-          width="819"
-          height="99"
+          width="440"
+          height="54"
+          fetchPriority={dark ? 'auto' : 'high'}
           decoding="async"
           className={
             dark

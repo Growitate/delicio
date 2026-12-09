@@ -53,10 +53,10 @@ export function ProductCard({
 
   return (
     <motion.article
-      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.48, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: '60px' }}
+      transition={{ duration: 0.38, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       whileHover={prefersReducedMotion ? undefined : { y: -6 }}
       className={`group relative bg-white rounded-[24px] shadow-card hover:shadow-lift border border-peach/80 transition-shadow flex flex-col overflow-hidden`}
     >

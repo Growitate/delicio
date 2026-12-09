@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -17,9 +17,10 @@ import { Hero } from '../components/Hero';
 import { TrustStrip } from '../components/TrustStrip';
 import { SectionHeading } from '../components/SectionHeading';
 import { ProductCard } from '../components/ProductCard';
-import { ProductModal } from '../components/ProductModal';
 import { FloatingAccents } from '../components/FloatingAccents';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+
+const ProductModal = lazy(() => import('../components/ProductModal'));
 
 const WHY_ICONS = {
   Sparkles,
@@ -279,11 +280,13 @@ export default function Home() {
 
       {/* Quick View Modal */}
       {modalState.product && (
-        <ProductModal
-          product={modalState.product}
-          initialPack={modalState.pack}
-          onClose={() => setModalState({ product: null, pack: null })}
-        />
+        <Suspense fallback={null}>
+          <ProductModal
+            product={modalState.product}
+            initialPack={modalState.pack}
+            onClose={() => setModalState({ product: null, pack: null })}
+          />
+        </Suspense>
       )}
     </>
   );

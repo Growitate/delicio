@@ -8,8 +8,8 @@ import pepperCloseup from '../assets/dellicio-cashews-pepper-closeup.webp';
 import enjoyTea from '../assets/dellicio-enjoy-tea-time.webp';
 import enjoyOnTheGo from '../assets/dellicio-enjoy-on-the-go.webp';
 import enjoyGifting from '../assets/dellicio-enjoy-gifting.webp';
-import saltyPack from '../../images/salty.png';
-import pepperPack from '../../images/pepper.png';
+import saltyPack from '../../images/salty.webp';
+import pepperPack from '../../images/pepper.webp';
 
 export const SITE = {
   brandName: 'Dellicio',

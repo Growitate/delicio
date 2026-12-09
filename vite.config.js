@@ -8,21 +8,22 @@ export default defineConfig({
     host: true,
     port: 2811,
     strictPort: true,
-    allowedHosts: ['dellicio.in', 'www.dellicio.in', 'delicio.cyberpunk.co.in', 'localhost', '127.0.0.1'],
+    allowedHosts: ['dellicio.in', 'www.dellicio.in', '.dellicio.in', 'delicio.cyberpunk.co.in', 'localhost', '127.0.0.1'],
   },
   preview: {
     host: true,
     port: 2811,
     strictPort: true,
-    allowedHosts: ['dellicio.in', 'www.dellicio.in', 'delicio.cyberpunk.co.in', 'localhost', '127.0.0.1'],
+    allowedHosts: ['dellicio.in', 'www.dellicio.in', '.dellicio.in', 'delicio.cyberpunk.co.in', 'localhost', '127.0.0.1'],
   },
   build: {
+    target: 'es2020',
+    cssCodeSplit: true,
     rollupOptions: {
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           motion: ['framer-motion'],
-          icons: ['lucide-react'],
         },
       },
     },

@@ -10,8 +10,8 @@
  * keeping the same filenames.
  */
 
-import slightlySaltyPack from '../../images/salty.png';
-import pepperPack from '../../images/pepper.png';
+import slightlySaltyPack from '../../images/salty.webp';
+import pepperPack from '../../images/pepper.webp';
 import saltyCloseup from '../assets/dellicio-cashews-salty-closeup.webp';
 import pepperCloseup from '../assets/dellicio-cashews-pepper-closeup.webp';
 import enjoyTea from '../assets/dellicio-enjoy-tea-time.webp';

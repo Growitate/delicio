@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Lock, Eye, EyeOff, ShieldCheck, KeyRound, ArrowRight, Sparkles } from 'lucide-react';
-import dellicioLogo from '../../assets/dellicio-logo.png';
+import dellicioLogo from '../../assets/dellicio-logo.webp';
 import { ADMIN_CREDENTIALS } from '../../config/adminConfig';
 
 export function AdminLogin({ onSuccess }) {

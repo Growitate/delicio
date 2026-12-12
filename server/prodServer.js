@@ -182,7 +182,23 @@ function getIndexEntry() {
     if (mtimeMs > 0) {
       const store = JSON.parse(fs.readFileSync(STORE_FILE, 'utf8'));
       if (Array.isArray(store?.products) && store.products.length > 0) {
-        const safeJson = JSON.stringify(store.products).replace(/</g, '\\u003c');
+        const normalizedProducts = store.products.map((prod) => ({
+          ...prod,
+          packs: Array.isArray(prod.packs)
+            ? prod.packs.map((pk) => {
+                const mrp = Math.max(1, Math.round(Number(pk.mrp) || 480));
+                const offerPrice = Math.round(mrp * 0.95);
+                return {
+                  ...pk,
+                  mrp,
+                  discountPercent: 5,
+                  offerPrice,
+                  savings: mrp - offerPrice,
+                };
+              })
+            : prod.packs,
+        }));
+        const safeJson = JSON.stringify(normalizedProducts).replace(/</g, '\\u003c');
         bootstrapTag = `<script>window.__DELLICIO_PRODUCTS__=${safeJson};</script>`;
       }
     }

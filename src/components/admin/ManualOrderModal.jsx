@@ -262,7 +262,7 @@ export function ManualOrderModal({ isOpen, products, onClose, onCreateOrder }) {
 
             <div className="pt-2.5 border-t border-peach flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.07em] text-brown/75">
-                Estimated Total (10% Off Applied)
+                Estimated Total (5% Off Applied)
               </span>
               <span className="font-display font-extrabold text-lg text-brown tabular-nums">
                 {formatINR(orderTotal)}

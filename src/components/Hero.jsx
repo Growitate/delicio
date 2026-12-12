@@ -206,10 +206,10 @@ export function Hero() {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Floating 10% OFF circular sticker */}
+              {/* Floating 5% OFF circular sticker */}
               <div className="absolute top-1 right-1 sm:top-4 sm:right-6 bg-white rounded-full w-[68px] h-[68px] sm:w-[88px] sm:h-[88px] shadow-card border-2 border-gold flex flex-col items-center justify-center text-center rotate-6">
                 <span className="font-display font-extrabold text-base sm:text-xl text-amber-dark leading-none">
-                  10%
+                  {SITE.discountPercent}%
                 </span>
                 <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.08em] text-brown mt-0.5">
                   Off MRP

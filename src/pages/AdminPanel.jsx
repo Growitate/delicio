@@ -684,7 +684,9 @@ export default function AdminPanel() {
                               <span className="text-xs text-ink/45 line-through tabular-nums">
                                 MRP {formatINR(pack.mrp)}
                               </span>
-                              <span className="text-[11px] font-bold text-leaf">10% OFF</span>
+                              <span className="text-[11px] font-bold text-leaf">
+                                {pack.discountPercent ?? 5}% OFF
+                              </span>
                             </div>
                           </div>
                         </div>

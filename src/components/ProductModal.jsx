@@ -9,9 +9,13 @@ import {
   MessageCircle,
   Leaf,
 } from 'lucide-react';
-import { formatINR, getDefaultPack, isProductInStock } from '../data/products';
+import { DISCOUNT_PERCENT, formatINR, getDefaultPack, isProductInStock } from '../data/products';
 import { SITE, buildWhatsAppLink } from '../data/site';
-import { useCart } from '../context/CartContext';
+import {
+  MAX_ORDER_WEIGHT_GRAMS,
+  parseWeightToGrams,
+  useCart,
+} from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
 import { TrustStrip } from './TrustStrip';
 
@@ -20,7 +24,7 @@ import { TrustStrip } from './TrustStrip';
  * Features:
  * - Image gallery with thumbnails
  * - Pack size selector & quantity stepper
- * - MRP struck through + 10% offer price
+ * - MRP struck through + 5% offer price
  * - Highlights, ingredients, nutrition placeholder table, storage tips
  * - Add to Cart + Order on WhatsApp
  * - Sticky mobile bottom CTA bar with live price & Add to Cart
@@ -63,6 +67,8 @@ export function ProductModal({ product, initialPack = null, onClose }) {
 
   const activePack =
     product.packs.find((p) => p.id === selectedPackId) || getDefaultPack(product);
+  const packWeightGrams = parseWeightToGrams(activePack.weight);
+  const maxSelectableQty = Math.max(1, Math.floor(MAX_ORDER_WEIGHT_GRAMS / packWeightGrams));
   const lineOfferTotal = activePack.offerPrice * quantity;
   const lineMrpTotal = activePack.mrp * quantity;
   const lineSavings = lineMrpTotal - lineOfferTotal;
@@ -106,7 +112,7 @@ export function ProductModal({ product, initialPack = null, onClose }) {
       `Hello ${SITE.parentCompany}! I would like to order:`,
       `*${product.name}*`,
       `Quantity: ${quantity}`,
-      `Offer Price (10% off MRP): ${formatINR(lineOfferTotal)} (MRP ${formatINR(lineMrpTotal)})`,
+      `Offer Price (${DISCOUNT_PERCENT}% off MRP): ${formatINR(lineOfferTotal)} (MRP ${formatINR(lineMrpTotal)})`,
       '',
       'Please share confirmation and delivery details. Thank you!',
     ].join('\n')
@@ -252,7 +258,7 @@ export function ProductModal({ product, initialPack = null, onClose }) {
                       MRP {formatINR(lineMrpTotal)}
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-leaf-light text-leaf text-xs font-bold">
-                      You save {formatINR(lineSavings)} (10% off)
+                      You save {formatINR(lineSavings)} ({DISCOUNT_PERCENT}% off)
                     </span>
                   </div>
                   <p className="text-xs text-ink/60 mt-1">
@@ -262,9 +268,14 @@ export function ProductModal({ product, initialPack = null, onClose }) {
 
                 {/* Quantity Row */}
                 <div className="flex items-center justify-between gap-4 bg-white rounded-[20px] p-4 border border-peach">
-                  <span className="text-eyebrow text-brown/75">
-                    Quantity
-                  </span>
+                  <div>
+                    <span className="text-eyebrow text-brown/75 block">
+                      Quantity
+                    </span>
+                    <span className="text-[11px] text-ink/55">
+                      Max 2 kg per single order
+                    </span>
+                  </div>
                   <div className="inline-flex items-center rounded-full border border-peach bg-cream p-1">
                     <button
                       type="button"
@@ -279,9 +290,10 @@ export function ProductModal({ product, initialPack = null, onClose }) {
                     </span>
                     <button
                       type="button"
-                      onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+                      disabled={quantity >= maxSelectableQty}
+                      onClick={() => setQuantity((q) => Math.min(maxSelectableQty, q + 1))}
                       aria-label="Increase quantity"
-                      className="w-10 h-10 rounded-full hover:bg-white text-brown inline-flex items-center justify-center transition-colors"
+                      className="w-10 h-10 rounded-full hover:bg-white disabled:opacity-35 disabled:hover:bg-transparent disabled:cursor-not-allowed text-brown inline-flex items-center justify-center transition-colors"
                     >
                       <Plus className="w-4 h-4" strokeWidth={1.75} />
                     </button>
@@ -389,7 +401,7 @@ export function ProductModal({ product, initialPack = null, onClose }) {
                 </span>
               </div>
               <p className="text-[11px] font-semibold text-leaf">
-                Qty {quantity} • 10% OFF
+                Qty {quantity} • {DISCOUNT_PERCENT}% OFF
               </p>
             </div>
             <button

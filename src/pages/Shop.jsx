@@ -112,7 +112,7 @@ export default function Shop() {
         description={
           activeProduct
             ? activeProduct.description
-            : 'Shop Dellicio Slightly Salty & Pepper Flavoured handpicked jumbo W240 dry roasted cashews. Zero oil, zero preservatives, 10% off on MRP.'
+            : 'Shop Dellicio Slightly Salty & Pepper Flavoured handpicked jumbo W240 dry roasted cashews. Zero oil, zero preservatives, 5% off on MRP.'
         }
         path={activeProduct ? `/shop/${activeProduct.slug}` : '/shop'}
         jsonLd={shopJsonLd}
@@ -137,7 +137,7 @@ export default function Shop() {
                 Shop Dellicio Cashews
               </h1>
               <p className="mt-3 text-base sm:text-[17px] text-ink/80 leading-relaxed">
-                Handpicked jumbo W240 grade cashews, dry roasted with zero added oil and zero artificial preservatives. Choose your favourite flavour and enjoy an automatic 10% off on MRP.
+                Handpicked jumbo W240 grade cashews, dry roasted with zero added oil and zero artificial preservatives. Choose your favourite flavour and enjoy an automatic 5% off on MRP.
               </p>
             </div>
 
@@ -146,7 +146,7 @@ export default function Shop() {
                 <Percent className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
               </span>
               <div className="text-sm leading-tight">
-                <strong className="font-display font-bold block">10% Off on MRP</strong>
+                <strong className="font-display font-bold block">5% Off on MRP</strong>
                 <span className="text-xs text-brown/80">Applied automatically to every pack</span>
               </div>
             </div>
@@ -197,7 +197,7 @@ export default function Shop() {
                 {formatINR(primaryQuickPack.mrp)}
               </span>
               <span className={`text-[11px] font-bold ${primaryQuickInStock ? 'text-leaf' : 'text-chilli'}`}>
-                {primaryQuickInStock ? '10% OFF' : 'Out of Stock'}
+                {primaryQuickInStock ? '5% OFF' : 'Out of Stock'}
               </span>
             </div>
           </div>

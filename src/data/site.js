@@ -17,8 +17,8 @@ export const SITE = {
   tagline: 'Dellicio, the golden crunch',
   currency: 'INR',
   currencySymbol: '₹',
-  discountPercent: 10, // Applied automatically to MRP across the site
-  announcement: '10% off on MRP  |  Dry roasted. Zero oil. Zero preservatives.',
+  discountPercent: 5, // Applied automatically to MRP across the site
+  announcement: '5% off on MRP  |  Dry roasted. Zero oil. Zero preservatives.',
   hero: {
     eyebrow: 'Premium Dry Roasted Cashews',
     subheadline:
@@ -130,7 +130,7 @@ export const SITE = {
         problem: 'Frustrated by hidden costs?',
         title: 'Clear Pricing',
         description:
-          'MRP and your flat 10% offer price are clearly displayed on every pack size, with exact cart totals before you order.',
+          'MRP and your flat 5% offer price are clearly displayed on every pack size, with exact cart totals before you order.',
         icon: 'Tag',
       },
       {
@@ -229,7 +229,7 @@ export const SITE = {
       value: 100,
       suffix: '%',
       label: 'Dry Roasted Crunch',
-      detail: '10% off on MRP everyday',
+      detail: '5% off on MRP everyday',
     },
   ],
   values: [

@@ -15,7 +15,11 @@ import {
   ShieldCheck,
   Loader2,
 } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import {
+  MAX_ORDER_WEIGHT_GRAMS,
+  SHIPPING_MRP_PERCENT,
+  useCart,
+} from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
 import { DISCOUNT_PERCENT, formatINR } from '../data/products';
 import { SITE } from '../data/site';
@@ -58,6 +62,13 @@ export function CartDrawer() {
     clearCart,
     mrpSubtotal,
     discountTotal,
+    shippingCharge,
+    totalWeightGrams,
+    totalWeightLabel,
+    exceedsOneKg,
+    isAtMaxWeight,
+    exceedsMaxWeight,
+    cartLimitNotice,
     total,
     itemCount,
     buildCartWhatsAppUrl,
@@ -110,6 +121,10 @@ export function CartDrawer() {
   const handlePayNow = async (e) => {
     e.preventDefault();
     if (items.length === 0 || initializingGateway) return;
+    if (exceedsMaxWeight) {
+      setFormError('Maximum order limit is 2 kg per single order. Please reduce pack quantity.');
+      return;
+    }
 
     const trimmedName = customer.name.trim();
     const trimmedPhone = customer.phone.trim();
@@ -297,6 +312,10 @@ export function CartDrawer() {
   const handleWhatsAppOrder = (e) => {
     e.preventDefault();
     if (items.length === 0) return;
+    if (exceedsMaxWeight) {
+      setFormError('Maximum order limit is 2 kg per single order. Please reduce pack quantity.');
+      return;
+    }
 
     // Validate phone/pincode gently only if user started filling them
     if (customer.phone.trim() && !/^[0-9+\-\s]{10,15}$/.test(customer.phone.trim())) {
@@ -364,7 +383,7 @@ export function CartDrawer() {
                     <p className="text-xs text-ink/65 mt-0.5">
                       {itemCount === 0
                         ? 'No packs selected yet'
-                        : `${itemCount} pack${itemCount > 1 ? 's' : ''} • ${DISCOUNT_PERCENT}% off MRP applied`}
+                        : `${itemCount} pack${itemCount > 1 ? 's' : ''} (${totalWeightLabel}) • ${DISCOUNT_PERCENT}% off MRP`}
                     </p>
                   </div>
                 </div>
@@ -389,7 +408,7 @@ export function CartDrawer() {
                     Your snack pouch is empty
                   </h3>
                   <p className="text-sm text-ink/75 mt-2 max-w-xs">
-                    Explore our handpicked W240 dry roasted cashews in Slightly Salty &amp; Pepper Flavoured—with 10% off on MRP.
+                    Explore our handpicked W240 dry roasted cashews in Slightly Salty &amp; Pepper Flavoured—with {DISCOUNT_PERCENT}% off on MRP.
                   </p>
                   <Link
                     to="/shop"
@@ -450,9 +469,19 @@ export function CartDrawer() {
                                 </span>
                                 <button
                                   type="button"
+                                  disabled={
+                                    totalWeightGrams + (item.weightGrams || 200) >
+                                    MAX_ORDER_WEIGHT_GRAMS
+                                  }
                                   onClick={() => updateQuantity(item.key, item.quantity + 1)}
                                   aria-label="Increase quantity"
-                                  className="w-9 h-9 rounded-full hover:bg-white text-brown inline-flex items-center justify-center"
+                                  title={
+                                    totalWeightGrams + (item.weightGrams || 200) >
+                                    MAX_ORDER_WEIGHT_GRAMS
+                                      ? 'Maximum 2 kg per single order'
+                                      : 'Increase quantity'
+                                  }
+                                  className="w-9 h-9 rounded-full hover:bg-white disabled:opacity-35 disabled:hover:bg-transparent disabled:cursor-not-allowed text-brown inline-flex items-center justify-center"
                                 >
                                   <Plus className="w-3.5 h-3.5" strokeWidth={1.8} />
                                 </button>
@@ -472,6 +501,35 @@ export function CartDrawer() {
                         </li>
                       ))}
                     </ul>
+
+                    {(isAtMaxWeight || cartLimitNotice) && (
+                      <div
+                        role="status"
+                        className="rounded-[16px] bg-gold/25 border border-gold/60 px-3.5 py-2.5 text-xs text-brown leading-relaxed"
+                      >
+                        <strong className="font-display font-bold block">
+                          {exceedsMaxWeight
+                            ? 'Order exceeds 2 kg single-order limit'
+                            : '2 kg maximum order limit reached'}
+                        </strong>
+                        <span>
+                          {exceedsMaxWeight
+                            ? 'Please reduce pack quantity to 2 kg or less to check out.'
+                            : cartLimitNotice ||
+                              'Single orders are capped at 2 kg. For larger bulk orders, please '}
+                          {!exceedsMaxWeight && !cartLimitNotice && (
+                            <Link
+                              to="/contact"
+                              onClick={closeCart}
+                              className="font-bold underline hover:text-amber-dark"
+                            >
+                              contact us
+                            </Link>
+                          )}
+                          {!exceedsMaxWeight && !cartLimitNotice && '.'}
+                        </span>
+                      </div>
+                    )}
 
                     {/* Shipping & Contact Details Form */}
                     <div className="bg-white rounded-[20px] border border-peach overflow-hidden">
@@ -589,6 +647,21 @@ export function CartDrawer() {
                         <span>Offer Discount ({DISCOUNT_PERCENT}% OFF)</span>
                         <span>-{formatINR(discountTotal)}</span>
                       </div>
+                      <div className="flex justify-between text-ink/75">
+                        <span>
+                          Shipping{' '}
+                          <span className="text-xs text-ink/55">
+                            ({exceedsOneKg ? `${SHIPPING_MRP_PERCENT}% of MRP • ${totalWeightLabel}` : `${totalWeightLabel} ≤ 1 kg`})
+                          </span>
+                        </span>
+                        {shippingCharge > 0 ? (
+                          <span className="font-semibold text-brown">
+                            +{formatINR(shippingCharge)}
+                          </span>
+                        ) : (
+                          <span className="font-semibold text-leaf">Free</span>
+                        )}
+                      </div>
                       <div className="flex justify-between items-baseline pt-1.5 border-t border-peach">
                         <span className="font-display font-bold text-base text-brown">
                           Total Payable
@@ -611,9 +684,9 @@ export function CartDrawer() {
                     {/* Primary Payment Gateway CTA */}
                     <button
                       type="button"
-                      disabled={initializingGateway}
+                      disabled={initializingGateway || exceedsMaxWeight}
                       onClick={handlePayNow}
-                      className="w-full min-h-[50px] px-6 rounded-full bg-amber hover:bg-amber-dark disabled:opacity-75 text-white font-display font-bold text-[15px] inline-flex items-center justify-center gap-2 shadow-card transition-colors"
+                      className="w-full min-h-[50px] px-6 rounded-full bg-amber hover:bg-amber-dark disabled:opacity-60 disabled:cursor-not-allowed text-white font-display font-bold text-[15px] inline-flex items-center justify-center gap-2 shadow-card transition-colors"
                     >
                       {initializingGateway ? (
                         <>
@@ -633,8 +706,9 @@ export function CartDrawer() {
                     {/* Secondary Assisted Ordering Option (replaces "Checkout on WhatsApp") */}
                     <button
                       type="button"
+                      disabled={exceedsMaxWeight}
                       onClick={handleWhatsAppOrder}
-                      className="w-full min-h-[44px] px-5 rounded-full bg-leaf/10 hover:bg-leaf text-leaf hover:text-white border border-leaf/35 font-display font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                      className="w-full min-h-[44px] px-5 rounded-full bg-leaf/10 hover:bg-leaf disabled:opacity-50 disabled:cursor-not-allowed text-leaf hover:text-white border border-leaf/35 font-display font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
                       <span>Place Order via WhatsApp</span>

@@ -55,14 +55,14 @@ export default function Home() {
   );
 
   const whatsAppCtaHref = buildWhatsAppLink(
-    `Hello ${SITE.parentCompany}! I'd like to order ${SITE.brandName} Dry Roasted Cashews (10% off on MRP).`
+    `Hello ${SITE.parentCompany}! I'd like to order ${SITE.brandName} Dry Roasted Cashews (5% off on MRP).`
   );
 
   return (
     <>
       <PageMeta
         title="Dellicio — The Golden Crunch | Premium Dry Roasted Cashews by Kairali Delights"
-        description="Handpicked jumbo W240 dry roasted cashews by Kairali Delights. Zero added oil, zero artificial preservatives, accurately weighed packs, and 10% off on MRP."
+        description="Handpicked jumbo W240 dry roasted cashews by Kairali Delights. Zero added oil, zero artificial preservatives, accurately weighed packs, and 5% off on MRP."
         path="/"
         jsonLd={homeJsonLd}
       />
@@ -81,7 +81,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Handpicked W240 Collection"
               title="Our Golden Crunch"
-              subtitle="Choose between our timeless Slightly Salty roast or bold Pepper Flavoured jumbo cashews—every pack enjoys 10% off on MRP."
+              subtitle="Choose between our timeless Slightly Salty roast or bold Pepper Flavoured jumbo cashews—every pack enjoys 5% off on MRP."
             />
 
             {/* Flavour Filter Pills */}
@@ -133,7 +133,7 @@ export default function Home() {
               </div>
             ))}
 
-            {/* Bright Golden-Yellow Promo Tile ("10% off on MRP") inspired by Reference 2 */}
+            {/* Bright Golden-Yellow Promo Tile ("5% off on MRP") inspired by Reference 2 */}
             <motion.div
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -162,7 +162,7 @@ export default function Home() {
                 </span>
 
                 <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-brown mt-5 leading-[1.08]">
-                  10% off
+                  5% off
                   <span className="block text-brown/90">on MRP</span>
                 </h3>
 
@@ -245,7 +245,7 @@ export default function Home() {
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
               <div className="max-w-2xl">
                 <span className="inline-flex items-center gap-2 text-eyebrow px-3.5 py-1.5 rounded-full bg-brown text-cream">
-                  10% Off On MRP
+                  5% Off On MRP
                 </span>
                 <h2 className="font-display font-extrabold text-h1 text-brown mt-4">
                   Taste the golden crunch

@@ -399,7 +399,7 @@ export function ProductFormModal({
                   className="w-full min-h-[44px] px-3.5 rounded-input bg-cream/70 border border-peach text-sm font-bold text-brown tabular-nums focus:bg-white focus:border-amber focus:outline-none"
                 />
                 <p className="text-[11px] text-leaf font-semibold mt-1">
-                  Offer: {formatINR(computedOffer)} (10% off · saves {formatINR(computedSavings)})
+                  Offer: {formatINR(computedOffer)} ({DISCOUNT_PERCENT}% off · saves {formatINR(computedSavings)})
                 </p>
               </div>
 

@@ -32,7 +32,7 @@ export const FAQ_ITEMS = [
     id: 'how-to-order',
     question: 'How do I place an order?',
     answer:
-      'Simply choose your preferred flavour (Slightly Salty or Pepper Flavoured), select your pack size, and click "Add to Cart". Open your cart, fill in your name, phone number, delivery address, and pincode, and click "Checkout on WhatsApp". Your complete order summary—including the 10% off MRP discount—is sent directly to our WhatsApp desk (+91 80751 47894) for quick confirmation and dispatch.',
+      'Simply choose your preferred flavour (Slightly Salty or Pepper Flavoured), select your pack size, and click "Add to Cart". Open your cart, fill in your name, phone number, delivery address, and pincode, and click "Pay Now" to complete your secure online payment (or choose "Place Order via WhatsApp"). Your automatic 5% off on MRP discount is applied straight to your order.',
   },
   {
     id: 'refund-summary',

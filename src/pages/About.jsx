@@ -252,7 +252,7 @@ export default function About() {
                 Ready to experience &ldquo;the golden crunch&rdquo;?
               </h2>
               <p className="text-brown/85 mt-1.5 text-sm sm:text-base">
-                Try Slightly Salty and Pepper Flavoured W240 cashews with 10% off on MRP.
+                Try Slightly Salty and Pepper Flavoured W240 cashews with 5% off on MRP.
               </p>
             </div>
             <Link

@@ -310,7 +310,11 @@ export function OrderDetailModal({ order, onClose, onUpdateOrder, onDeleteOrder 
                 <span className="tabular-nums">{formatINR(order.mrpSubtotal || order.total)}</span>
               </div>
               <div className="flex justify-between text-leaf font-semibold">
-                <span>10% Offer Savings</span>
+                <span>
+                  {order.mrpSubtotal > 0 && order.discountTotal > 0
+                    ? `${Math.round((order.discountTotal / order.mrpSubtotal) * 100)}% Offer Savings`
+                    : '5% Offer Savings'}
+                </span>
                 <span className="tabular-nums">-{formatINR(order.discountTotal || 0)}</span>
               </div>
               <div className="flex justify-between items-baseline pt-2 border-t border-peach/80">

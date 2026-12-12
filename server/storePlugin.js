@@ -2,7 +2,45 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 
-const DISCOUNT_PERCENT = 10;
+const DISCOUNT_PERCENT = 5;
+const DEFAULT_PACK_WEIGHT_GRAMS = 200;
+const SHIPPING_THRESHOLD_GRAMS = 1000; // 1 kg
+const SHIPPING_MRP_PERCENT = 5;
+const MAX_ORDER_WEIGHT_GRAMS = 2000; // 2 kg maximum per single order
+
+function parseWeightToGrams(weightInput) {
+  const str = String(weightInput || '').trim();
+  const match = /(\d+(?:\.\d+)?)\s*(kg|kgs|kilogram|kilograms|g|gm|gms|gram|grams)?/i.exec(str);
+  if (!match) return DEFAULT_PACK_WEIGHT_GRAMS;
+  const num = parseFloat(match[1]);
+  if (!Number.isFinite(num) || num <= 0) return DEFAULT_PACK_WEIGHT_GRAMS;
+  const unit = (match[2] || 'g').toLowerCase();
+  const grams = unit.startsWith('k') ? Math.round(num * 1000) : Math.round(num);
+  return grams > 0 ? grams : DEFAULT_PACK_WEIGHT_GRAMS;
+}
+
+function computeOrderSummary(cleanItems) {
+  const mrpSubtotal = cleanItems.reduce((s, i) => s + i.mrp * i.quantity, 0);
+  const itemsOfferSubtotal = cleanItems.reduce((s, i) => s + i.lineTotal, 0);
+  const discountTotal = Math.max(0, mrpSubtotal - itemsOfferSubtotal);
+  const totalWeightGrams = cleanItems.reduce(
+    (s, i) => s + parseWeightToGrams(i.weight) * i.quantity,
+    0
+  );
+  const shippingCharge =
+    totalWeightGrams > SHIPPING_THRESHOLD_GRAMS
+      ? Math.round((mrpSubtotal * SHIPPING_MRP_PERCENT) / 100)
+      : 0;
+  const total = itemsOfferSubtotal + shippingCharge;
+  return {
+    mrpSubtotal,
+    itemsOfferSubtotal,
+    discountTotal,
+    totalWeightGrams,
+    shippingCharge,
+    total,
+  };
+}
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
 const GATEWAY_SIGNING_SECRET =
   process.env.PAYMENT_GATEWAY_SECRET ||
@@ -183,10 +221,7 @@ function resolveAuthoritativeOrderItems(rawItems, storeProducts) {
     const authoritativeMrp = Math.max(1, Math.round(Number(matchedPack?.mrp || 480)));
     const authoritativeOfferPrice = Math.max(
       1,
-      Math.round(
-        Number(matchedPack?.offerPrice ?? calculateOfferPrice(authoritativeMrp)) ||
-          calculateOfferPrice(authoritativeMrp)
-      )
+      calculateOfferPrice(authoritativeMrp, DISCOUNT_PERCENT)
     );
 
     return {
@@ -688,9 +723,25 @@ export function createStoreApiMiddleware(rootDir) {
     }
     try {
       const parsed = JSON.parse(fs.readFileSync(storeFile, 'utf8'));
-      const products = Array.isArray(parsed.products)
+      const rawProducts = Array.isArray(parsed.products)
         ? parsed.products
         : getDefaultProducts();
+      const products = rawProducts.map((prod) => ({
+        ...prod,
+        packs: Array.isArray(prod.packs)
+          ? prod.packs.map((pk) => {
+              const mrp = Math.max(1, Math.round(Number(pk.mrp) || 480));
+              const offerPrice = calculateOfferPrice(mrp, DISCOUNT_PERCENT);
+              return {
+                ...pk,
+                mrp,
+                discountPercent: DISCOUNT_PERCENT,
+                offerPrice,
+                savings: mrp - offerPrice,
+              };
+            })
+          : prod.packs,
+      }));
       const orders = Array.isArray(parsed.orders) ? parsed.orders : [];
       const orderSequence =
         typeof parsed.orderSequence === 'number' ? parsed.orderSequence : 1000;
@@ -746,9 +797,8 @@ export function createStoreApiMiddleware(rootDir) {
       ? draft.items
       : resolveAuthoritativeOrderItems(fallbackItems, store.products);
 
-    const mrpSubtotal = cleanItems.reduce((s, i) => s + i.mrp * i.quantity, 0);
-    const total = cleanItems.reduce((s, i) => s + i.lineTotal, 0);
-    const discountTotal = Math.max(0, mrpSubtotal - total);
+    const { mrpSubtotal, discountTotal, totalWeightGrams, shippingCharge, total } =
+      computeOrderSummary(cleanItems);
 
     const customerSource = draft?.customer || fallbackCustomer || {};
     const customer = {
@@ -792,6 +842,8 @@ export function createStoreApiMiddleware(rootDir) {
       items: cleanItems,
       mrpSubtotal,
       discountTotal,
+      shippingCharge,
+      totalWeightGrams,
       total,
       notes: `Paid online via ${provider} — ${methodLabel} (Payment ID: ${transactionId})`,
     };
@@ -966,14 +1018,25 @@ export function createStoreApiMiddleware(rootDir) {
           return;
         }
         const store = readStore();
-        const nextSeq = (store.orderSequence || 1000) + 1;
-        store.orderSequence = nextSeq;
-
         const cleanItems = normalizeOrderItems(items);
 
-        const mrpSubtotal = cleanItems.reduce((s, i) => s + i.mrp * i.quantity, 0);
-        const total = cleanItems.reduce((s, i) => s + i.lineTotal, 0);
-        const discountTotal = Math.max(0, mrpSubtotal - total);
+        const { mrpSubtotal, discountTotal, totalWeightGrams, shippingCharge, total } =
+          computeOrderSummary(cleanItems);
+
+        const isAdminManualOrder = String(body.source || '')
+          .toLowerCase()
+          .includes('manual');
+        if (!isAdminManualOrder && totalWeightGrams > MAX_ORDER_WEIGHT_GRAMS) {
+          sendJson(res, 400, {
+            success: false,
+            error:
+              'Maximum order quantity is 2 kg per single order. Please reduce pack quantity or contact us for bulk orders.',
+          });
+          return;
+        }
+
+        const nextSeq = (store.orderSequence || 1000) + 1;
+        store.orderSequence = nextSeq;
 
         const order = {
           id: `DEL-${nextSeq}`,
@@ -1006,6 +1069,8 @@ export function createStoreApiMiddleware(rootDir) {
           items: cleanItems,
           mrpSubtotal,
           discountTotal,
+          shippingCharge,
+          totalWeightGrams,
           total,
           notes: String(body.notes || '').trim(),
         };
@@ -1084,9 +1149,18 @@ export function createStoreApiMiddleware(rootDir) {
           return;
         }
 
-        const mrpSubtotal = cleanItems.reduce((s, i) => s + i.mrp * i.quantity, 0);
-        const total = cleanItems.reduce((s, i) => s + i.lineTotal, 0);
-        const discountTotal = Math.max(0, mrpSubtotal - total);
+        const { mrpSubtotal, discountTotal, totalWeightGrams, shippingCharge, total } =
+          computeOrderSummary(cleanItems);
+
+        if (totalWeightGrams > MAX_ORDER_WEIGHT_GRAMS) {
+          sendJson(res, 400, {
+            success: false,
+            error:
+              'Maximum order quantity is 2 kg per single order. Please reduce pack quantity or contact us for bulk orders.',
+          });
+          return;
+        }
+
         const amountPaise = Math.max(100, total * 100);
 
         const customerSnapshot = {
@@ -1146,6 +1220,8 @@ export function createStoreApiMiddleware(rootDir) {
             items: cleanItems,
             mrpSubtotal,
             discountTotal,
+            shippingCharge,
+            totalWeightGrams,
             total,
             amountPaise: rzpData.amount || amountPaise,
           };
@@ -1161,6 +1237,8 @@ export function createStoreApiMiddleware(rootDir) {
             total,
             mrpSubtotal,
             discountTotal,
+            shippingCharge,
+            totalWeightGrams,
             merchantName: 'Dellicio by Kairali Delights',
           });
           return;
@@ -1182,6 +1260,8 @@ export function createStoreApiMiddleware(rootDir) {
           items: cleanItems,
           mrpSubtotal,
           discountTotal,
+          shippingCharge,
+          totalWeightGrams,
           total,
           amountPaise,
         };
@@ -1197,6 +1277,8 @@ export function createStoreApiMiddleware(rootDir) {
           total,
           mrpSubtotal,
           discountTotal,
+          shippingCharge,
+          totalWeightGrams,
           merchantName: 'Dellicio by Kairali Delights',
         });
         return;

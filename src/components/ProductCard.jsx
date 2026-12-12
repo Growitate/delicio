@@ -9,7 +9,7 @@ import { TrustStrip } from './TrustStrip';
  * Premium Dellicio Product Card:
  * - Flavour-specific subtle tint (Gold/Cream for Slightly Salty, Charcoal/Chilli for Pepper)
  * - Hover lift 6px, image scale 1.05, quick action reveal
- * - Pack size selector, struck-through MRP + auto-computed 10% offer price
+ * - Pack size selector, struck-through MRP + auto-computed 5% offer price
  * - Star rating renders ONLY when real review data exists in localStorage
  * - Add to Cart button morphs to a green tick on click
  */

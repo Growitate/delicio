@@ -301,7 +301,7 @@ export function Header() {
                   <div className="rounded-[20px] bg-gold/25 border border-gold/40 p-4">
                     <p className="text-eyebrow text-brown">Everyday Offer</p>
                     <p className="font-display font-bold text-brown text-lg mt-1">
-                      10% off on MRP
+                      {SITE.discountPercent}% off on MRP
                     </p>
                     <p className="text-xs text-ink/75 mt-1">
                       Dry roasted W240 cashews. Zero oil. Zero preservatives.

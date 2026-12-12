@@ -61,7 +61,7 @@ export const LEGAL_PAGES = {
     slug: 'terms',
     title: 'Terms & Conditions',
     metaDescription:
-      'Terms and Conditions governing website use, pricing, 10% MRP offer, WhatsApp orders, and delivery for Dellicio by Kairali Delights.',
+      'Terms and Conditions governing website use, pricing, 5% MRP offer, online payments, WhatsApp orders, and delivery for Dellicio by Kairali Delights.',
     lastUpdated: 'November 2026',
     intro:
       'Welcome to Dellicio, operated by Kairali Delights. By accessing or ordering through this website, you agree to be bound by the following Terms & Conditions. Please read them carefully before placing an order.',
@@ -75,9 +75,9 @@ export const LEGAL_PAGES = {
       },
       {
         id: 'products-pricing',
-        heading: '2. Products, MRP & 10% Offer Pricing',
+        heading: '2. Products, MRP & 5% Offer Pricing',
         paragraphs: [
-          'All product prices are listed in Indian Rupees (INR). Where our 10% off on MRP offer applies, both the Maximum Retail Price (MRP) and the discounted offer price are displayed transparently on product cards, product details, and the cart drawer.',
+          'All product prices are listed in Indian Rupees (INR). Where our 5% off on MRP offer applies, both the Maximum Retail Price (MRP) and the discounted offer price are displayed transparently on product cards, product details, and the cart drawer.',
           'Shipping charges (if applicable for specific pin codes or order values) and final payable totals are confirmed clearly on WhatsApp before order dispatch. Kairali Delights reserves the right to revise prices or discontinue promotional offers prospectively without prior notice.',
         ],
       },

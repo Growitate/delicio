@@ -113,7 +113,7 @@ export const LOCKED_MODULES = [
     icon: 'BadgePercent',
     tagline: 'Manage storewide offer percentages, tiered bulk pricing, and BOGO flash sales.',
     previewRows: [
-      { title: 'Storewide MRP Discount', meta: 'Fixed at 10% OFF (locked on current plan)', status: 'Locked' },
+      { title: 'Storewide MRP Discount', meta: 'Fixed at 5% OFF (locked on current plan)', status: 'Locked' },
       { title: 'Combo / Bundle Tier Pricing', meta: 'Buy 2+ packs automatic savings', status: 'Locked' },
       { title: 'Scheduled Flash Sales', meta: 'Start/end timer promotions', status: 'Locked' },
     ],

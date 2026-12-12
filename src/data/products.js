@@ -3,7 +3,7 @@
  *
  * HOW TO UPDATE PRICES:
  * Edit the `mrp` numbers inside each product's `packs` array below.
- * The 10% offer price (`offerPrice`) and savings are computed automatically everywhere!
+ * The 5% offer price (`offerPrice`) and savings are computed automatically everywhere!
  *
  * NOTE: Current MRP figures are clearly marked placeholders for Kairali Delights to update
  * before launch. Replace placeholder images in `src/assets/` with final product photography
@@ -18,7 +18,7 @@ import enjoyTea from '../assets/dellicio-enjoy-tea-time.webp';
 import enjoyOnTheGo from '../assets/dellicio-enjoy-on-the-go.webp';
 import enjoyGifting from '../assets/dellicio-enjoy-gifting.webp';
 
-export const DISCOUNT_PERCENT = 10;
+export const DISCOUNT_PERCENT = 5;
 
 export const PRESET_IMAGES = [
   { key: 'preset:slightly-salty-pack', label: 'Slightly Salty Pack', src: slightlySaltyPack },
@@ -234,7 +234,7 @@ const RAW_PRODUCTS = [
         height: 900,
       },
     ],
-    // PLACEHOLDER PRICE — update MRP here; 10% offer price is calculated automatically
+    // PLACEHOLDER PRICE — update MRP here; 5% offer price is calculated automatically
     packs: [
       { id: 'ss-standard', weight: '', mrp: 480, isDefault: true, placeholderPrice: true },
     ],
@@ -312,7 +312,7 @@ const RAW_PRODUCTS = [
         height: 900,
       },
     ],
-    // PLACEHOLDER PRICE — update MRP here; 10% offer price is calculated automatically
+    // PLACEHOLDER PRICE — update MRP here; 5% offer price is calculated automatically
     packs: [
       { id: 'pf-standard', weight: '', mrp: 500, isDefault: true, placeholderPrice: true },
     ],
@@ -320,7 +320,7 @@ const RAW_PRODUCTS = [
   },
 ];
 
-// Enrich each pack automatically with 10% offer price, stock defaults, and rupee savings
+// Enrich each pack automatically with 5% offer price, stock defaults, and rupee savings
 export const PRODUCTS = RAW_PRODUCTS.map((product, idx) =>
   normalizeClientProduct({
     ...product,

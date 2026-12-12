@@ -141,19 +141,6 @@ export function Footer() {
             {SITE.brandName} &mdash; Handpicked W240 Dry Roasted Cashews, India.
           </p>
         </div>
-
-        {/* Footer Credit */}
-        <div className="mt-5 pt-4 border-t border-cream/10 text-center text-xs text-cream/70 tracking-[0.03em]">
-          Built by{' '}
-          <a
-            href="https://growitate.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold uppercase tracking-[0.08em] text-cream hover:text-gold underline underline-offset-4 decoration-gold/60 hover:decoration-gold transition-colors"
-          >
-            <strong>GROWITATE</strong>
-          </a>
-        </div>
       </div>
     </footer>
   );
